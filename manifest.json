@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "app_data_extractor",
+  "version": "1.2",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@Num6QS2v9LUrXpxfkmUB7XBFNLShteo64JqeZJr2QE8WmuHpR5HJj5k0Mcc2",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "description": "Extracts info from an job application",
+
+  "icons": {
+    "48": "icons/border-48.png"
+  },
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "commands": {
+    "run-extension": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z"
+      },
+      "description": "Start the extension"
+    }
+  },
+
+  "permissions": ["clipboardWrite", "tabs"],
+
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["extract.js"]
+    }
+  ]
+}
